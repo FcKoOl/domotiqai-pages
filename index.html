@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DomotiqAI — Home Assistant Add-on</title>
+  <meta name="description" content="DomotiqAI is a Home Assistant add-on that helps you create automations from natural language, with validation and integration into your instance." />
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121a33; --text:#e8ecff; --muted:#b7c0ffcc;
+      --accent:#7c5cff; --accent2:#23d5ab; --border:#2a3563;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(900px 600px at 80% 0%, rgba(35,213,171,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--text); text-decoration:none}
+    a:hover{opacity:.9; text-decoration:underline}
+    .wrap{max-width:1040px; margin:0 auto; padding:28px 18px 60px}
+    header{
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      padding:14px 0 10px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(124,92,255,.25);
+    }
+    .brand h1{font-size:18px; margin:0}
+    nav{display:flex; gap:14px; flex-wrap:wrap}
+    .pill{
+      display:inline-block; padding:10px 14px; border:1px solid var(--border); border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; margin-top:18px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background: rgba(18,26,51,.88);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+    }
+    .hero h2{font-size:34px; line-height:1.15; margin:4px 0 12px}
+    .muted{color:var(--muted)}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .badge{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      padding:6px 10px; border-radius:999px; font-size:12px;
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      padding:11px 14px; border-radius:12px; border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btnPrimary{
+      border:1px solid rgba(124,92,255,.55);
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(35,213,171,.75));
+      color:#0b1020; font-weight:700;
+    }
+    .grid3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px; margin-top:14px}
+    @media (max-width:900px){ .grid3{grid-template-columns:1fr} }
+    h3{margin:0 0 8px}
+    ul{margin:10px 0 0 18px}
+    .small{font-size:13px}
+    .kpi{display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:14px}
+    @media (max-width:900px){ .kpi{grid-template-columns:1fr} }
+    .kpi .card{padding:14px}
+    .kpi .num{font-size:22px; font-weight:800}
+    footer{margin-top:28px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08)}
+    .cols{display:grid; grid-template-columns: 1.2fr .8fr; gap:14px}
+    @media (max-width:900px){ .cols{grid-template-columns:1fr} }
+    code.inline{background:rgba(255,255,255,.06); padding:2px 6px; border-radius:8px; border:1px solid rgba(255,255,255,.08)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>DomotiqAI</h1>
+          <div class="muted small">Home Assistant Add-on • AI-assisted automation</div>
+        </div>
+      </div>
+      <nav>
+        <a class="pill" href="#how-it-works">How it works</a>
+        <a class="pill" href="#pricing">Pricing</a>
+        <a class="pill" href="#support">Support</a>
+        <a class="pill" href="privacy.html">Privacy</a>
+        <a class="pill" href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <div class="badge" style="display:inline-block">Beta (limited access)</div>
+        <h2>Create Home Assistant automations in seconds — with validation and integration in your instance.</h2>
+        <p class="muted">
+          DomotiqAI helps you turn natural-language requests into Home Assistant automations.
+          It is designed to reduce trial-and-error, improve YAML quality, and speed up setup.
+        </p>
+
+        <div class="badges">
+          <span class="badge">Automation generation</span>
+          <span class="badge">YAML validation</span>
+          <span class="badge">Preview & explanation</span>
+          <span class="badge">Add-on integration</span>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="#support">Request beta access</a>
+          <a class="btn" href="#pricing">See pricing</a>
+        </div>
+
+        <p class="small muted" style="margin-top:12px">
+          Note: DomotiqAI is a third-party add-on/integration for Home Assistant. It is not affiliated with Nabu Casa / Home Assistant.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>What DomotiqAI helps with</h3>
+        <ul>
+          <li>Create automations faster without memorizing YAML syntax.</li>
+          <li>Fewer errors: validation and feedback before you apply.</li>
+          <li>Better maintenance: structured summary and consistency.</li>
+        </ul>
+
+        <div class="kpi">
+          <div class="card">
+            <div class="num">⚡</div>
+            <div class="small muted">Less time writing YAML</div>
+          </div>
+          <div class="card">
+            <div class="num">🛡️</div>
+            <div class="small muted">Validation & guardrails</div>
+          </div>
+          <div class="card">
+            <div class="num">🔁</div>
+            <div class="small muted">Fast iteration with preview</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="card" style="margin-top:14px">
+      <h3>How it works</h3>
+      <div class="grid3">
+        <div class="card">
+          <h3>1) Install in Home Assistant</h3>
+          <p class="muted small">
+            Install the add-on and complete the initial setup inside your instance.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2) Describe what you want</h3>
+          <p class="muted small">
+            Example: “When motion is detected after sunset, turn on the entry light for 5 minutes.”
+          </p>
+        </div>
+        <div class="card">
+          <h3>3) Generate & validate</h3>
+          <p class="muted small">
+            DomotiqAI returns YAML plus a short structured summary. Review and apply.
+          </p>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:10px">
+        Cloud calls are used only for specific features (e.g., AI-assisted generation). Your Home Assistant continues to run locally.
+      </p>
+    </section>
+
+    <section id="pricing" class="card" style="margin-top:14px">
+      <h3>Pricing</h3>
+      <p class="muted">
+        During beta, access may be limited. Final prices/limits may change based on AI costs and feedback.
+      </p>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Free</h3>
+          <p class="muted small">Try it out</p>
+          <ul>
+            <li>Limited generations per month</li>
+            <li>Core features</li>
+            <li>Community support</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Premium</h3>
+          <p class="muted small">For regular use</p>
+          <ul>
+            <li>Higher generation limits</li>
+            <li>Advanced preview/validation</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Pro</h3>
+          <p class="muted small">For power users</p>
+          <ul>
+            <li>Highest limits</li>
+            <li>Productivity features</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-top:10px">
+        Payments are processed by Stripe. You can cancel anytime (see <a href="terms.html">Terms</a>).
+      </p>
+    </section>
+
+    <section id="support" class="card" style="margin-top:14px">
+      <h3>Support & contact</h3>
+      <p class="muted">
+        For support, questions, cancellations, and beta access requests:
+      </p>
+      <ul>
+        <li>Email: <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></li>
+        <li>Website: <code class="inline">{{WEBSITE_URL}}</code></li>
+        <li>Phone (optional): <code class="inline">{{SUPPORT_PHONE}}</code></li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">
+        Typical response time (beta): 24–72 hours.
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h3>Cancellation & refunds (summary)</h3>
+      <p class="muted small">
+        You can cancel at any time. Access remains until the end of the paid period.
+        Refunds, when applicable, are reviewed case-by-case (see details in <a href="terms.html">Terms</a>).
+      </p>
+    </section>
+
+    <footer>
+      <div class="cols">
+        <div>
+          <strong>DomotiqAI</strong>
+          <div class="small muted">
+            {{LEGAL_ENTITY_NAME}} • {{COUNTRY}}<br/>
+            Contact: <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>
+          </div>
+        </div>
+        <div class="small muted">
+          <div><a href="privacy.html">Privacy Policy</a></div>
+          <div><a href="terms.html">Terms of Service</a></div>
+          <div class="small muted" style="margin-top:8px">© <span id="y"></span> DomotiqAI</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
